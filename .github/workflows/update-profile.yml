@@ -1,0 +1,33 @@
+# Redraws the profile card every day with fresh GitHub numbers.
+name: Update profile card
+
+on:
+  schedule:
+    - cron: "0 4 * * *"          # every day, 04:00 UTC (09:00 in Pakistan)
+  workflow_dispatch:              # the "Run workflow" button on the Actions tab
+  push:
+    branches: [main]
+    paths: [profile.json, ascii_art.txt, update_profile.py]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Count and draw
+        run: python update_profile.py --fetch
+        env:
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+      - name: Save the new card
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dark_mode.svg light_mode.svg stats.json
+          git diff --staged --quiet || git commit -m "chore: update profile card"
+          git push

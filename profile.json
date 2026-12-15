@@ -1,0 +1,31 @@
+{
+  "name": "usman wasim's GitHub profile card",
+  "title": "usman@wasim",
+  "uptime_since": "2026-07-01",
+  "sections": [
+    {
+      "lines": [
+        ["OS", "Windows 11, Linux"],
+        ["Uptime", "{uptime}"],
+        ["Host", "Metavystic"],
+        ["Kernel", "Full Stack Engineer"],
+        ["IDE", "VS Code, Claude Code"],
+        [],
+        ["Languages.Programming", "JavaScript, Python, SQL, Shell"],
+        ["Languages.Computer", "HTML, CSS, JSON, GeoJSON, YAML"],
+        ["Languages.Real", "English, Urdu"],
+        [],
+        ["Tools.Data", "PostgreSQL, PostGIS, Docker"],
+        ["Tools.Work", "Git, GitHub Actions, AI agents"]
+      ]
+    },
+    {
+      "title": "Contact",
+      "lines": [
+        ["Email.Work", "usmanwasim@metavystic.com"],
+        ["LinkedIn", "usman-wasim"],
+        ["Location", "Islamabad, Pakistan"]
+      ]
+    }
+  ]
+}
